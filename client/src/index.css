@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f1ebf6;
+  --shadow-dark: #d8cfe3;
+  --shadow-light: #ffffff;
+  --text: #2e2342;
+  --muted: #7b6f8f;
+  --violet: #8b6fe0;
+  --petal: #e58bb8;
+}
+
+@layer base {
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* Soft colour spots behind everything, so the glass has something to blur */
+  body::before,
+  body::after {
+    content: '';
+    position: fixed;
+    z-index: -1;
+    border-radius: 9999px;
+    filter: blur(90px);
+    pointer-events: none;
+  }
+  body::before {
+    width: 420px; height: 420px; top: -120px; left: -100px;
+    background: rgba(139, 111, 224, 0.28);
+  }
+  body::after {
+    width: 460px; height: 460px; bottom: -140px; right: -120px;
+    background: rgba(229, 139, 184, 0.30);
+  }
+}
+
+@layer components {
+  .neu {
+    background: var(--bg);
+    border-radius: 1.25rem;
+    box-shadow: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+  }
+
+  .neu-inset {
+    background: var(--bg);
+    border-radius: 1rem;
+    box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+  }
+
+  .neu-input {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: none;
+    outline: none;
+    border-radius: 0.9rem;
+    background: var(--bg);
+    color: var(--text);
+    box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+    transition: box-shadow 0.2s;
+  }
+  .neu-input:focus {
+    box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light),
+      0 0 0 2px rgba(139, 111, 224, 0.4);
+  }
+
+  .neu-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1rem;
+    color: var(--violet);
+    background: var(--bg);
+    box-shadow: 4px 4px 9px var(--shadow-dark), -4px -4px 9px var(--shadow-light);
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 8px 30px rgba(139, 111, 224, 0.12);
+    border-radius: 1.25rem;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--violet), var(--petal));
+    color: #fff;
+    font-weight: 500;
+    padding: 0.65rem 1.3rem;
+    border-radius: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(139, 111, 224, 0.35);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary:hover { transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); box-shadow: 0 3px 10px rgba(139, 111, 224, 0.35); }
+  .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+  .btn-soft {
+    background: var(--bg);
+    color: var(--violet);
+    font-weight: 500;
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.9rem;
+    cursor: pointer;
+    box-shadow: 5px 5px 11px var(--shadow-dark), -5px -5px 11px var(--shadow-light);
+    transition: box-shadow 0.15s;
+  }
+  .btn-soft:active {
+    box-shadow: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, var(--violet), var(--petal));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-muted { color: var(--muted); }
+}
