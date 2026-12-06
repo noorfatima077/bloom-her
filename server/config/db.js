@@ -7,6 +7,10 @@ const connectDB = async () => {
       return;
     }
 
+    if (!process.env.MONGO_URI) {
+      throw new Error('MONGO_URI is not configured in server/.env');
+    }
+
     const conn = await mongoose.connect(process.env.MONGO_URI);
 
     console.log(`MongoDB connected: ${conn.connection.host}`);

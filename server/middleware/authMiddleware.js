@@ -10,9 +10,20 @@ const protect = asyncHandler(async (req, res, next) => {
     throw new Error('Not authorized, no token');
   }
 
+  const token = header.slice(7).trim();
+  if (!token) {
+    res.status(401);
+    throw new Error('Not authorized, no token');
+  }
+
+  if (!process.env.JWT_SECRET) {
+    res.status(500);
+    throw new Error('Server configuration error: JWT_SECRET is not set');
+  }
+
   let decoded;
   try {
-    decoded = jwt.verify(header.split(' ')[1], process.env.JWT_SECRET);
+    decoded = jwt.verify(token, process.env.JWT_SECRET);
   } catch (error) {
     res.status(401);
     throw new Error('Not authorized, token is invalid or expired');

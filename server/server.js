@@ -1,5 +1,6 @@
 
-require('dotenv').config();
+const path = require('path');
+require('dotenv').config({ path: path.resolve(__dirname, '.env') });
 
 const express = require('express');
 const cors = require('cors');
@@ -27,8 +28,18 @@ if (process.env.NODE_ENV === 'production') {
 
 app.use(helmet());
 
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173'
+  origin: (origin, callback) => {
+    if (!origin) return callback(null, true);
+    const normalized = origin.replace(/\/+$/, '');
+    if (allowedOrigins.includes(normalized)) return callback(null, true);
+    return callback(new Error('Not allowed by CORS'));
+  },
 }));
 
 app.use(express.json({ limit: '10kb' }));
@@ -77,6 +88,11 @@ app.use(errorHandler);
 // Local development only
 // Vercel handles the exported Express app itself.
 if (!process.env.VERCEL) {
+  const missingEnv = ['MONGO_URI', 'JWT_SECRET'].filter((key) => !process.env[key]);
+  if (missingEnv.length) {
+    console.warn(`Warning: missing in server/.env: ${missingEnv.join(', ')}`);
+  }
+
   const PORT = process.env.PORT || 5000;
 
   app.listen(PORT, () => {

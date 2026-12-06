@@ -22,7 +22,7 @@ const errorHandler = (err, req, res, next) => {
 
   res.status(status).json({
     message,
-    stack: process.env.NODE_ENV === 'production' ? undefined : err.stack,
+    stack: process.env.NODE_ENV === 'production' || process.env.VERCEL ? undefined : err.stack,
   });
 };
 

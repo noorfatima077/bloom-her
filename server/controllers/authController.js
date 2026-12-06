@@ -15,13 +15,14 @@ const isFilledString = (value) => typeof value === 'string' && value.trim() !== 
 
 // POST /api/auth/register
 const register = asyncHandler(async (req, res) => {
-  const { name, email, password, businessName, businessType } = req.body;
+  const { name, email, password, businessName, businessType } = req.body || {};
 
   if (![name, email, password, businessName, businessType].every(isFilledString)) {
     res.status(400);
     throw new Error('Please fill in all fields');
   }
-  if (!/^\S+@\S+\.\S+$/.test(email)) {
+  const normalizedEmail = email.toLowerCase().trim();
+  if (!/^\S+@\S+\.\S+$/.test(normalizedEmail)) {
     res.status(400);
     throw new Error('Please enter a valid email address');
   }
@@ -34,20 +35,20 @@ const register = asyncHandler(async (req, res) => {
     throw new Error('Invalid business type');
   }
 
-  const exists = await User.findOne({ email: email.toLowerCase().trim() });
+  const exists = await User.findOne({ email: normalizedEmail });
   if (exists) {
     res.status(409);
     throw new Error('An account with this email already exists');
   }
 
-  const user = await User.create({ name, email, password, businessName, businessType });
+  const user = await User.create({ name, email: normalizedEmail, password, businessName, businessType });
 
   res.status(201).json({ user: formatUser(user), token: generateToken(user._id) });
 });
 
 // POST /api/auth/login
 const login = asyncHandler(async (req, res) => {
-  const { email, password } = req.body;
+  const { email, password } = req.body || {};
 
   if (!isFilledString(email) || !isFilledString(password)) {
     res.status(400);
